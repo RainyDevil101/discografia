@@ -1,0 +1,201 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2025-12-25T16:30:00.000Z",
+  "__export_source": "insomnia.desktop.app:v2023.5.0",
+  "resources": [
+    {
+      "_id": "req_01",
+      "parentId": "fld_01",
+      "_type": "request",
+      "name": "Crear Artista",
+      "description": "Crear un nuevo artista",
+      "url": "http://localhost:8080/api/artistas",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nombre\": \"Queen\",\n  \"estilos\": [\"Rock\", \"Glam Rock\", \"Progressive Rock\"],\n  \"anioFundacion\": 1970,\n  \"estaActivo\": false\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_02",
+      "parentId": "fld_01",
+      "_type": "request",
+      "name": "Obtener Todos los Artistas",
+      "url": "http://localhost:8080/api/artistas",
+      "method": "GET"
+    },
+    {
+      "_id": "req_03",
+      "parentId": "fld_01",
+      "_type": "request",
+      "name": "Obtener Artista por ID",
+      "url": "http://localhost:8080/api/artistas/REEMPLAZAR_CON_ID",
+      "method": "GET"
+    },
+    {
+      "_id": "req_04",
+      "parentId": "fld_01",
+      "_type": "request",
+      "name": "Actualizar Artista",
+      "url": "http://localhost:8080/api/artistas/REEMPLAZAR_CON_ID",
+      "method": "PUT",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nombre\": \"Queen\",\n  \"estilos\": [\"Rock\", \"Glam Rock\", \"Progressive Rock\", \"Opera Rock\"],\n  \"anioFundacion\": 1970,\n  \"estaActivo\": false\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_05",
+      "parentId": "fld_01",
+      "_type": "request",
+      "name": "Eliminar Artista",
+      "url": "http://localhost:8080/api/artistas/REEMPLAZAR_CON_ID",
+      "method": "DELETE"
+    },
+    {
+      "_id": "req_06",
+      "parentId": "fld_02",
+      "_type": "request",
+      "name": "Crear Disco",
+      "url": "http://localhost:8080/api/disco",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"idArtista\": \"REEMPLAZAR_CON_ID_ARTISTA\",\n  \"nombre\": \"A Night at the Opera\",\n  \"anioLanzamiento\": 1975,\n  \"canciones\": [\n    \"Death on Two Legs\",\n    \"Lazing on a Sunday Afternoon\",\n    \"I'm in Love with My Car\",\n    \"You're My Best Friend\",\n    \"'39\",\n    \"Sweet Lady\",\n    \"Seaside Rendezvous\",\n    \"The Prophet's Song\",\n    \"Love of My Life\",\n    \"Good Company\",\n    \"Bohemian Rhapsody\",\n    \"God Save the Queen\"\n  ]\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_07",
+      "parentId": "fld_02",
+      "_type": "request",
+      "name": "Obtener Todos los Discos",
+      "url": "http://localhost:8080/api/discos",
+      "method": "GET"
+    },
+    {
+      "_id": "req_08",
+      "parentId": "fld_02",
+      "_type": "request",
+      "name": "Obtener Disco por ID",
+      "url": "http://localhost:8080/api/disco/REEMPLAZAR_CON_ID",
+      "method": "GET"
+    },
+    {
+      "_id": "req_09",
+      "parentId": "fld_02",
+      "_type": "request",
+      "name": "Obtener Discos por Artista",
+      "url": "http://localhost:8080/api/artista/REEMPLAZAR_CON_ID_ARTISTA/discos",
+      "method": "GET"
+    },
+    {
+      "_id": "req_10",
+      "parentId": "fld_02",
+      "_type": "request",
+      "name": "Actualizar Disco",
+      "url": "http://localhost:8080/api/disco/REEMPLAZAR_CON_ID",
+      "method": "PUT",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"idArtista\": \"REEMPLAZAR_CON_ID_ARTISTA\",\n  \"nombre\": \"A Night at the Opera (Remastered)\",\n  \"anioLanzamiento\": 1975,\n  \"canciones\": [\n    \"Death on Two Legs\",\n    \"Lazing on a Sunday Afternoon\",\n    \"I'm in Love with My Car\",\n    \"You're My Best Friend\",\n    \"'39\",\n    \"Sweet Lady\",\n    \"Seaside Rendezvous\",\n    \"The Prophet's Song\",\n    \"Love of My Life\",\n    \"Good Company\",\n    \"Bohemian Rhapsody\",\n    \"God Save the Queen\"\n  ]\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_11",
+      "parentId": "fld_02",
+      "_type": "request",
+      "name": "Eliminar Disco",
+      "url": "http://localhost:8080/api/disco/REEMPLAZAR_CON_ID",
+      "method": "DELETE"
+    },
+    {
+      "_id": "req_12",
+      "parentId": "fld_03",
+      "_type": "request",
+      "name": "Crear Pink Floyd",
+      "url": "http://localhost:8080/api/artistas",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nombre\": \"Pink Floyd\",\n  \"estilos\": [\"Progressive Rock\", \"Psychedelic Rock\", \"Art Rock\"],\n  \"anioFundacion\": 1965,\n  \"estaActivo\": false\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_13",
+      "parentId": "fld_03",
+      "_type": "request",
+      "name": "Crear The Dark Side of the Moon",
+      "url": "http://localhost:8080/api/disco",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"idArtista\": \"REEMPLAZAR_CON_ID_PINK_FLOYD\",\n  \"nombre\": \"The Dark Side of the Moon\",\n  \"anioLanzamiento\": 1973,\n  \"canciones\": [\n    \"Speak to Me\",\n    \"Breathe\",\n    \"On the Run\",\n    \"Time\",\n    \"The Great Gig in the Sky\",\n    \"Money\",\n    \"Us and Them\",\n    \"Any Colour You Like\",\n    \"Brain Damage\",\n    \"Eclipse\"\n  ]\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "fld_01",
+      "parentId": "wrk_01",
+      "_type": "request_group",
+      "name": "Artistas",
+      "description": "Endpoints para gestión de artistas"
+    },
+    {
+      "_id": "fld_02",
+      "parentId": "wrk_01",
+      "_type": "request_group",
+      "name": "Discos",
+      "description": "Endpoints para gestión de discos"
+    },
+    {
+      "_id": "fld_03",
+      "parentId": "wrk_01",
+      "_type": "request_group",
+      "name": "Ejemplos",
+      "description": "Ejemplos con datos reales"
+    },
+    {
+      "_id": "wrk_01",
+      "_type": "workspace",
+      "name": "Discografía API",
+      "description": "API REST para gestión de artistas y discos"
+    }
+  ]
+}
+

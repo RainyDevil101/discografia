@@ -1,0 +1,344 @@
+{
+  "info": {
+    "name": "Discografía API",
+    "description": "API REST para gestión de artistas y discos",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Artistas",
+      "item": [
+        {
+          "name": "Crear Artista",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Queen\",\n  \"estilos\": [\"Rock\", \"Glam Rock\", \"Progressive Rock\"],\n  \"anioFundacion\": 1970,\n  \"estaActivo\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/artistas",
+              "host": ["{{baseUrl}}"],
+              "path": ["artistas"]
+            },
+            "description": "Crea un nuevo artista en la base de datos"
+          }
+        },
+        {
+          "name": "Obtener Todos los Artistas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/artistas",
+              "host": ["{{baseUrl}}"],
+              "path": ["artistas"]
+            },
+            "description": "Obtiene la lista completa de artistas"
+          }
+        },
+        {
+          "name": "Obtener Artista por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/artistas/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["artistas", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "REEMPLAZAR_CON_ID",
+                  "description": "ID del artista"
+                }
+              ]
+            },
+            "description": "Obtiene un artista específico por su ID"
+          }
+        },
+        {
+          "name": "Actualizar Artista",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Queen\",\n  \"estilos\": [\"Rock\", \"Glam Rock\", \"Progressive Rock\", \"Opera Rock\"],\n  \"anioFundacion\": 1970,\n  \"estaActivo\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/artistas/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["artistas", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "REEMPLAZAR_CON_ID",
+                  "description": "ID del artista"
+                }
+              ]
+            },
+            "description": "Actualiza un artista existente"
+          }
+        },
+        {
+          "name": "Eliminar Artista",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/artistas/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["artistas", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "REEMPLAZAR_CON_ID",
+                  "description": "ID del artista"
+                }
+              ]
+            },
+            "description": "Elimina un artista de la base de datos"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Discos",
+      "item": [
+        {
+          "name": "Crear Disco",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idArtista\": \"REEMPLAZAR_CON_ID_ARTISTA\",\n  \"nombre\": \"A Night at the Opera\",\n  \"anioLanzamiento\": 1975,\n  \"canciones\": [\n    \"Death on Two Legs\",\n    \"Lazing on a Sunday Afternoon\",\n    \"I'm in Love with My Car\",\n    \"You're My Best Friend\",\n    \"'39\",\n    \"Sweet Lady\",\n    \"Seaside Rendezvous\",\n    \"The Prophet's Song\",\n    \"Love of My Life\",\n    \"Good Company\",\n    \"Bohemian Rhapsody\",\n    \"God Save the Queen\"\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/disco",
+              "host": ["{{baseUrl}}"],
+              "path": ["disco"]
+            },
+            "description": "Crea un nuevo disco asociado a un artista"
+          }
+        },
+        {
+          "name": "Obtener Todos los Discos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/discos",
+              "host": ["{{baseUrl}}"],
+              "path": ["discos"]
+            },
+            "description": "Obtiene la lista completa de discos"
+          }
+        },
+        {
+          "name": "Obtener Disco por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/disco/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["disco", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "REEMPLAZAR_CON_ID",
+                  "description": "ID del disco"
+                }
+              ]
+            },
+            "description": "Obtiene un disco específico por su ID"
+          }
+        },
+        {
+          "name": "Obtener Discos por Artista",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/artista/:id/discos",
+              "host": ["{{baseUrl}}"],
+              "path": ["artista", ":id", "discos"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "REEMPLAZAR_CON_ID_ARTISTA",
+                  "description": "ID del artista"
+                }
+              ]
+            },
+            "description": "Obtiene todos los discos de un artista específico"
+          }
+        },
+        {
+          "name": "Actualizar Disco",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idArtista\": \"REEMPLAZAR_CON_ID_ARTISTA\",\n  \"nombre\": \"A Night at the Opera (Remastered)\",\n  \"anioLanzamiento\": 1975,\n  \"canciones\": [\n    \"Death on Two Legs\",\n    \"Lazing on a Sunday Afternoon\",\n    \"I'm in Love with My Car\",\n    \"You're My Best Friend\",\n    \"'39\",\n    \"Sweet Lady\",\n    \"Seaside Rendezvous\",\n    \"The Prophet's Song\",\n    \"Love of My Life\",\n    \"Good Company\",\n    \"Bohemian Rhapsody\",\n    \"God Save the Queen\"\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/disco/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["disco", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "REEMPLAZAR_CON_ID",
+                  "description": "ID del disco"
+                }
+              ]
+            },
+            "description": "Actualiza un disco existente"
+          }
+        },
+        {
+          "name": "Eliminar Disco",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/disco/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["disco", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "REEMPLAZAR_CON_ID",
+                  "description": "ID del disco"
+                }
+              ]
+            },
+            "description": "Elimina un disco de la base de datos"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ejemplos con Datos Reales",
+      "item": [
+        {
+          "name": "1. Crear Artista - Queen",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Queen\",\n  \"estilos\": [\"Rock\", \"Glam Rock\", \"Progressive Rock\"],\n  \"anioFundacion\": 1970,\n  \"estaActivo\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/artistas",
+              "host": ["{{baseUrl}}"],
+              "path": ["artistas"]
+            }
+          }
+        },
+        {
+          "name": "2. Crear Artista - Pink Floyd",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Pink Floyd\",\n  \"estilos\": [\"Progressive Rock\", \"Psychedelic Rock\", \"Art Rock\"],\n  \"anioFundacion\": 1965,\n  \"estaActivo\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/artistas",
+              "host": ["{{baseUrl}}"],
+              "path": ["artistas"]
+            }
+          }
+        },
+        {
+          "name": "3. Crear Disco - Bohemian Rhapsody",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idArtista\": \"REEMPLAZAR_CON_ID_QUEEN\",\n  \"nombre\": \"A Night at the Opera\",\n  \"anioLanzamiento\": 1975,\n  \"canciones\": [\n    \"Death on Two Legs\",\n    \"Lazing on a Sunday Afternoon\",\n    \"I'm in Love with My Car\",\n    \"You're My Best Friend\",\n    \"'39\",\n    \"Sweet Lady\",\n    \"Seaside Rendezvous\",\n    \"The Prophet's Song\",\n    \"Love of My Life\",\n    \"Good Company\",\n    \"Bohemian Rhapsody\",\n    \"God Save the Queen\"\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/disco",
+              "host": ["{{baseUrl}}"],
+              "path": ["disco"]
+            }
+          }
+        },
+        {
+          "name": "4. Crear Disco - The Dark Side",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idArtista\": \"REEMPLAZAR_CON_ID_PINK_FLOYD\",\n  \"nombre\": \"The Dark Side of the Moon\",\n  \"anioLanzamiento\": 1973,\n  \"canciones\": [\n    \"Speak to Me\",\n    \"Breathe\",\n    \"On the Run\",\n    \"Time\",\n    \"The Great Gig in the Sky\",\n    \"Money\",\n    \"Us and Them\",\n    \"Any Colour You Like\",\n    \"Brain Damage\",\n    \"Eclipse\"\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/disco",
+              "host": ["{{baseUrl}}"],
+              "path": ["disco"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+
