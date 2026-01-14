@@ -1,10 +1,11 @@
 # Stage 1: Build con Gradle
-FROM gradle:8.11-jdk21 as builder
+FROM eclipse-temurin:21-jdk AS builder
 WORKDIR /app
 COPY . .
-RUN gradle bootJar --no-daemon
+RUN chmod +x ./gradlew
+RUN ./gradlew bootJar --no-daemon -x test
 
-# Stage 2: Runtime con OpenJDF
+# Stage 2: Runtime con OpenJDK
 FROM eclipse-temurin:21-jre
 WORKDIR /app
 COPY --from=builder /app/build/libs/discografia-1.jar app.jar
